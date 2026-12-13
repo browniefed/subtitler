@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.srt
+*.bin
+*.mkv
+*.mp4
+*.wav
+*.mov
+.env*
+*.log
+*.app/
+.ruff_cache/

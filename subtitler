@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+runtime="$HOME/Library/Application Support/Subtitler/runtime/opt"
+export PATH="$runtime/whisper.cpp/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+unset PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1
+if [[ -x "$runtime/python@3.12/bin/python3.12" ]]; then
+    export PYTHONHOME="$runtime/python@3.12/Frameworks/Python.framework/Versions/3.12"
+    py="$runtime/python@3.12/bin/python3.12"
+elif [[ -x /opt/homebrew/opt/python@3.12/bin/python3.12 ]]; then
+    py=/opt/homebrew/opt/python@3.12/bin/python3.12
+else
+    py=python3
+fi
+if ! "$py" -c 'import sys;sys.exit(sys.version_info<(3,11))' 2>/dev/null; then
+    echo 'Python 3.11+ is required. Run brew install python@3.12 ffmpeg whisper.cpp' >&2
+    exit 1
+fi
+exec "$py" -B "$here/engine/cli.py" "$@"
